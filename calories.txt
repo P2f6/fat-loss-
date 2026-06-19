@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CalorieMate Web</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    h1 { color: #2c3e50; }
+    input, button { margin: 5px; padding: 8px; }
+    #foods { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🍎 CalorieMate</h1>
+  <p>Calories Today: <span id="total">0</span> / 2000</p>
+
+  <input id="foodName" placeholder="Food name">
+  <input id="calories" type="number" placeholder="Calories">
+  <button onclick="addFood()">Add</button>
+
+  <div id="foods"></div>
+
+  <script>
+    let total = 0;
+    function addFood() {
+      const name = document.getElementById('foodName').value;
+      const cal = parseInt(document.getElementById('calories').value);
+      if(name && cal) {
+        total += cal;
+        document.getElementById('total').innerText = total;
+        const foodsDiv = document.getElementById('foods');
+        foodsDiv.innerHTML += `<p>${name} - ${cal} cal</p>`;
+        document.getElementById('foodName').value = "";
+        document.getElementById('calories').value = "";
+      }
+    }
+  </script>
+</body>
+</html>
